@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jharkhand Grievance Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+
+      background-image: url('your-image-url.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    /* Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left:0; right:0; bottom:0;
+      background-color: rgba(255,255,255,0.7);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      width: 100%;
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      background-color: #007bff;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    /* Navigation Links styled as buttons */
+    nav a, .home-button {
+      color: #007bff;
+      font-weight: bold;
+      padding: 6px 12px;
+      margin-left: 15px;
+      text-decoration: none;
+      border: 1px solid #007bff;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: white;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+    }
+
+    nav a:hover, .home-button:hover {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .container {
+      margin-top: 80px;
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    /* Category list */
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      padding-left: 0;
+      list-style: none;
+    }
+    .category-list a {
+      font-weight: bold;
+      cursor: pointer;
+      color: #007bff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid #007bff;
+      padding: 10px 15px;
+      border-radius: 6px;
+      width: 100%;
+      max-width: 360px;
+    }
+    .category-list a:hover {
+      background-color: #007bff;
+      color: white;
+    }
+    .category-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background-color: #007bff;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>JG</span> Jharkhand Grievance Portal</div>
+  <nav>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="box">
+    <h2>Select Issue Category</h2>
+    <ul class="category-list">
+      <li><a href="water-issue.html"><div class="category-box"></div> 💧 Water Issue</a></li>
+      <li><a href="electricity-issue.html"><div class="category-box"></div> ⚡ Electricity Issue</a></li>
+      <li><a href="road-issue.html"><div class="category-box"></div> 🛣 Road Issue</a></li>
+      <li><a href="transportation.html"><div class="category-box"></div> 🚍 Transportation</a></li>
+      <li><a href="sanitation.html"><div class="category-box"></div> 🧹 Sanitation</a></li>
+      <li><a href="other-issue.html"><div class="category-box"></div> ❓ Any Other Issue</a></li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand Grievance Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .slide {
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transform: translateX(100%);
+        }
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <header class="bg-white shadow-md py-4">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img src="https://placehold.co/40x40/007bff/ffffff?text=JG" alt="Jharkhand Govt Logo" class="rounded-full">
+                <h1 class="text-xl font-bold text-gray-800">Jharkhand Grievance Portal</h1>
+            </div>
+            <nav>
+                <button id="homeButton" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 transition-colors">Home</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center py-12 px-6">
+        <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-2xl overflow-hidden">
+            <!-- Slide 1: Login -->
+            <div id="slide1" class="slide active">
+                <h2 class="text-3xl font-extrabold text-gray-900 text-center mb-6">Citizen Login</h2>
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="password" name="password" required class="mt-1 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <button type="submit" class="w-full py-3 px-6 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">Login</button>
+                    </div>
+                </form>
+                <p class="text-center text-sm text-gray-600 mt-4">For demo purposes, any email and password will work.</p>
+            </div>
+
+            <!-- Slide 2: Categories -->
+            <div id="slide2" class="slide">
+                <h2 class="text-3xl font-extrabold text-gray-900 text-center mb-6">Register a Grievance</h2>
+                <p class="text-gray-600 text-center mb-8">Select a category for your problem:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <button class="category-btn bg-gray-50 text-gray-800 p-6 rounded-xl shadow-md hover:bg-gray-200 transition-colors" data-category="Roads">
+                        <span class="text-4xl">🚧</span>
+                        <h3 class="mt-4 text-lg font-semibold">Roads & Infrastructure</h3>
+                    </button>
+                    <button class="category-btn bg-gray-50 text-gray-800 p-6 rounded-xl shadow-md hover:bg-gray-200 transition-colors" data-category="Water">
+                        <span class="text-4xl">💧</span>
+                        <h3 class="mt-4 text-lg font-semibold">Water Supply</h3>
+                    </button>
+                    <button class="category-btn bg-gray-50 text-gray-800 p-6 rounded-xl shadow-md hover:bg-gray-200 transition-colors" data-category="Sanitation">
+                        <span class="text-4xl">🗑</span>
+                        <h3 class="mt-4 text-lg font-semibold">Sanitation & Garbage</h3>
+                    </button>
+                    <button class="category-btn bg-gray-50 text-gray-800 p-6 rounded-xl shadow-md hover:bg-gray-200 transition-colors" data-category="Electricity">
+                        <span class="text-4xl">💡</span>
+                        <h3 class="mt-4 text-lg font-semibold">Electricity</h3>
+                    </button>
+                    <button class="category-btn bg-gray-50 text-gray-800 p-6 rounded-xl shadow-md hover:bg-gray-200 transition-colors" data-category="Safety">
+                        <span class="text-4xl">🚓</span>
+                        <h3 class="mt-4 text-lg font-semibold">Public Safety</h3>
+                    </button>
+                    <button class="category-btn bg-gray-50 text-gray-800 p-6 rounded-xl shadow-md hover:bg-gray-200 transition-colors" data-category="Other">
+                        <span class="text-4xl">📄</span>
+                        <h3 class="mt-4 text-lg font-semibold">Other</h3>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slide 3: Problem Details -->
+            <div id="slide3" class="slide">
+                <h2 class="text-3xl font-extrabold text-gray-900 text-center mb-6">Problem Details</h2>
+                <form id="problemForm" class="space-y-6">
+                    <div>
+                        <label for="problemText" class="block text-sm font-medium text-gray-700">Problem Description</label>
+                        <textarea id="problemText" name="problemText" rows="4" required class="mt-1 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+                    <div>
+                        <label for="imageUpload" class="block text-sm font-medium text-gray-700">Upload Images/Videos (optional)</label>
+                        <input type="file" id="imageUpload" name="imageUpload" accept="image/,video/" multiple class="mt-1 block w-full text-gray-700">
+                    </div>
+                    <div>
+                        <label for="area" class="block text-sm font-medium text-gray-700">Area</label>
+                        <input type="text" id="area" name="area" required class="mt-1 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required class="mt-1 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div class="flex space-x-4">
+                        <button type="button" id="backToCategories" class="w-full py-3 px-6 bg-gray-300 text-gray-800 font-semibold rounded-lg shadow-md hover:bg-gray-400 transition-colors">Back</button>
+                        <button type="submit" class="w-full py-3 px-6 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors">Submit Grievance</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Slide 4: Confirmation -->
+            <div id="slide4" class="slide text-center">
+                <div class="flex justify-center mb-6">
+                    <svg class="w-20 h-20 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2l4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-4">Grievance Submitted!</h2>
+                <p class="text-gray-600 text-lg mb-4">Your problem has been sent to the respective agencies.</p>
+                <p class="text-gray-600 text-lg font-semibold" id="confirmationMessage"></p>
+                <button id="trackNowButton" class="mt-8 py-3 px-6 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">Track Now</button>
+            </div>
+
+            <!-- Slide 5: Tracking System -->
+            <div id="slide5" class="slide">
+                <h2 class="text-3xl font-extrabold text-gray-900 text-center mb-6">Track Your Grievance</h2>
+                <p class="text-gray-600 text-center mb-8">Enter your tracking ID to view the status.</p>
+                <form id="trackForm" class="flex space-x-4">
+                    <input type="text" id="trackingIdInput" placeholder="Enter Tracking ID..." required class="flex-grow px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                    <button type="submit" class="py-3 px-6 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">Search</button>
+                </form>
+                <div id="trackingResult" class="mt-8 p-6 bg-gray-50 rounded-lg shadow-inner hidden">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Tracking Status</h3>
+                    <div id="trackingStatus"></div>
+                    <button id="feedbackButton" class="mt-4 py-2 px-4 bg-yellow-500 text-white font-semibold rounded-lg shadow-md hover:bg-yellow-600 transition-colors hidden">Give Feedback</button>
+                </div>
+                <button id="backToHomeFromTrack" class="mt-8 py-3 px-6 bg-gray-300 text-gray-800 font-semibold rounded-lg shadow-md hover:bg-gray-400 transition-colors w-full">Back to Home</button>
+            </div>
+
+            <!-- Slide 6: Feedback -->
+            <div id="slide6" class="slide">
+                <h2 class="text-3xl font-extrabold text-gray-900 text-center mb-6">Provide Feedback</h2>
+                <form id="feedbackForm" class="space-y-6">
+                    <div>
+                        <label for="feedbackText" class="block text-sm font-medium text-gray-700">Your Feedback</label>
+                        <textarea id="feedbackText" name="feedbackText" rows="4" required class="mt-1 block w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                    </div>
+                    <div>
+                        <label for="rating" class="block text-sm font-medium text-gray-700">Rating</label>
+                        <div class="flex items-center space-x-2 mt-1">
+                            <span class="text-2xl cursor-pointer" data-rating="1">⭐</span>
+                            <span class="text-2xl cursor-pointer" data-rating="2">⭐</span>
+                            <span class="text-2xl cursor-pointer" data-rating="3">⭐</span>
+                            <span class="text-2xl cursor-pointer" data-rating="4">⭐</span>
+                            <span class="text-2xl cursor-pointer" data-rating="5">⭐</span>
+                        </div>
+                        <input type="hidden" id="ratingInput" name="rating" required>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button type="button" id="backToTrack" class="w-full py-3 px-6 bg-gray-300 text-gray-800 font-semibold rounded-lg shadow-md hover:bg-gray-400 transition-colors">Back</button>
+                        <button type="submit" class="w-full py-3 px-6 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">Submit Feedback</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Message Box -->
+    <div id="messageBox" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-6 shadow-xl max-w-sm w-full">
+            <h3 id="messageTitle" class="text-xl font-bold mb-4"></h3>
+            <p id="messageText" class="text-gray-700 mb-6"></p>
+            <div class="flex justify-end">
+                <button id="messageCloseButton" class="py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none">OK</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // DOM Elements
+        const slides = document.querySelectorAll('.slide');
+        const loginForm = document.getElementById('loginForm');
+        const problemForm = document.getElementById('problemForm');
+        const trackForm = document.getElementById('trackForm');
+        const feedbackForm = document.getElementById('feedbackForm');
+        const homeButton = document.getElementById('homeButton');
+        const trackNowButton = document.getElementById('trackNowButton');
+        const backToCategories = document.getElementById('backToCategories');
+        const backToHomeFromTrack = document.getElementById('backToHomeFromTrack');
+        const backToTrack = document.getElementById('backToTrack');
+        const feedbackButton = document.getElementById('feedbackButton');
+        const messageBox = document.getElementById('messageBox');
+        const messageTitle = document.getElementById('messageTitle');
+        const messageText = document.getElementById('messageText');
+        const messageCloseButton = document.getElementById('messageCloseButton');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const trackingResult = document.getElementById('trackingResult');
+        const trackingStatus = document.getElementById('trackingStatus');
+        const ratingStars = document.querySelectorAll('#feedbackForm span[data-rating]');
+        const ratingInput = document.getElementById('ratingInput');
+        
+        let currentSlide = 0;
+        let submittedGrievance = null; // Store a single grievance for demo purposes
+
+        // Function to show message box
+        const showMessage = (title, text) => {
+            messageTitle.textContent = title;
+            messageText.textContent = text;
+            messageBox.classList.remove('hidden');
+        };
+
+        // Function to navigate between slides
+        const showSlide = (index) => {
+            slides[currentSlide].classList.remove('active');
+            slides[index].classList.add('active');
+            currentSlide = index;
+        };
+
+        // Event Listeners
+        homeButton.addEventListener('click', () => showSlide(0));
+        trackNowButton.addEventListener('click', () => showSlide(4));
+        backToCategories.addEventListener('click', () => showSlide(1));
+        backToHomeFromTrack.addEventListener('click', () => showSlide(0));
+        backToTrack.addEventListener('click', () => showSlide(4));
+        feedbackButton.addEventListener('click', () => showSlide(5));
+        messageCloseButton.addEventListener('click', () => messageBox.classList.add('hidden'));
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real app, this would validate credentials.
+            // For this demo, we just proceed.
+            showSlide(1);
+        });
+
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                showSlide(2);
+                // Optional: Store the selected category
+                const category = e.currentTarget.dataset.category;
+                console.log('Selected category:', category);
+            });
+        });
+
+        problemForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Generate a random tracking ID for the demo
+            const trackingId = 'JRG-' + Math.floor(Math.random() * 1000000);
+            
+            // Simulate the submission process and create a grievance object
+            const problemDescription = document.getElementById('problemText').value;
+            const area = document.getElementById('area').value;
+            const phone = document.getElementById('phone').value;
+            
+            submittedGrievance = {
+                id: trackingId,
+                description: problemDescription,
+                area: area,
+                phone: phone,
+                status: 'Pending',
+                submissionDate: new Date(),
+                canFeedback: false
+            };
+
+            // Set a timeout to simulate a 2-day delay for feedback
+            setTimeout(() => {
+                if(submittedGrievance) {
+                    submittedGrievance.canFeedback = true;
+                }
+            }, 2000); // 2-second delay for demo purposes
+
+            document.getElementById('confirmationMessage').textContent = Your Tracking ID is: ${trackingId};
+            showSlide(3);
+        });
+
+        trackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const trackingId = document.getElementById('trackingIdInput').value;
+            
+            if (submittedGrievance && submittedGrievance.id === trackingId) {
+                trackingResult.classList.remove('hidden');
+                trackingStatus.innerHTML = `
+                    <p class="mb-2"><strong>Tracking ID:</strong> ${submittedGrievance.id}</p>
+                    <p class="mb-2"><strong>Status:</strong> ${submittedGrievance.status}</p>
+                    <p class="mb-2"><strong>Problem:</strong> ${submittedGrievance.description}</p>
+                    <p><strong>Submission Date:</strong> ${submittedGrievance.submissionDate.toLocaleString()}</p>
+                `;
+                
+                if (submittedGrievance.canFeedback) {
+                    feedbackButton.classList.remove('hidden');
+                } else {
+                    feedbackButton.classList.add('hidden');
+                }
+            } else {
+                trackingResult.classList.add('hidden');
+                showMessage('Error', 'Invalid Tracking ID. Please try again.');
+            }
+        });
+
+        ratingStars.forEach(star => {
+            star.addEventListener('click', (e) => {
+                const rating = e.target.dataset.rating;
+                ratingInput.value = rating;
+                ratingStars.forEach(s => {
+                    s.classList.remove('text-yellow-400');
+                    s.classList.add('text-gray-400');
+                });
+                for (let i = 0; i < rating; i++) {
+                    ratingStars[i].classList.remove('text-gray-400');
+                    ratingStars[i].classList.add('text-yellow-400');
+                }
+            });
+        });
+
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showMessage('Success!', 'Your feedback has been submitted. Thank you!');
+            // Reset state
+            submittedGrievance = null;
+            document.getElementById('trackingIdInput').value = '';
+            trackingResult.classList.add('hidden');
+            showSlide(0);
+        });
+    </script>
+</body>
+</html>

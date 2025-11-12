@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register - Jharkhand Grievance Portal</title>
+  <style>
+    body {
+      background-image: url('sihemblem.jpeg');
+      background-size: cover;
+      background-position: center;
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+
+    input, button {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+    }
+
+    .login-link {
+      color: #007bff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Register</h2>
+    <form onsubmit="event.preventDefault(); alert('Registration Successful!'); window.location.href='index.html';">
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email" required />
+      <input type="text" placeholder="Phone Number" maxlength="10" required />
+      <input type="password" placeholder="4 Digit Password" maxlength="4" required />
+      <button type="submit">Register</button>
+    </form>
+    <p>Already registered? <span class="login-link" onclick="window.location.href='index.html'">Login</span></p>
+  </div>
+</body>
+</html>

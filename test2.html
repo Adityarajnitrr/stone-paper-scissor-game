@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grievance Submission</title>
+  <style>
+    body {
+      background-image: url('sihlogo.png');
+      background-size: cover;
+      background-position: center;
+      font-family: Arial;
+      margin: 0;
+      padding-top: 60px;
+    }
+
+    header {
+      background: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+
+    textarea, input[type="file"], button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .category-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .category {
+      background: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .category.selected {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div><strong>Jharkhand Grievance Portal</strong></div>
+    <div><a href="index.html">Logout</a></div>
+  </header>
+
+  <div class="container">
+    <h2>Select Issue Category</h2>
+    <div class="category-list" id="categoryList">
+      <div class="category" onclick="selectCategory(this, 'Water Issue')">💧 Water Issue</div>
+      <div class="category" onclick="selectCategory(this, 'Electricity Issue')">⚡ Electricity Issue</div>
+      <div class="category" onclick="selectCategory(this, 'Road Issue')">🛣 Road Issue</div>
+      <div class="category" onclick="selectCategory(this, 'Transportation')">🚍 Transportation</div>
+      <div class="category" onclick="selectCategory(this, 'Sanitation')">🧹 Sanitation</div>
+      <div class="category" onclick="selectCategory(this, 'Other')">❓ Other</div>
+    </div>
+
+    <h3>Grievance Description</h3>
+    <textarea rows="4" id="grievanceText" placeholder="Describe your issue..."></textarea>
+
+    <label>Upload Image(s)</label>
+    <input type="file" accept="image/*" multiple />
+
+    <label>Upload Video</label>
+    <input type="file" accept="video/*" />
+
+    <button onclick="submitGrievance()">Submit Grievance</button>
+  </div>
+
+  <script>
+    let selected = null;
+    function selectCategory(el, name) {
+      if (selected) selected.classList.remove('selected');
+      selected = el;
+      el.classList.add('selected');
+      alert("Selected Category: " + name);
+    }
+
+    function submitGrievance() {
+      const text = document.getElementById("grievanceText").value;
+      if (!selected || text.trim() === "") {
+        alert("Please select a category and describe your issue.");
+        return;
+      }
+      alert("✅ Grievance submitted successfully!");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

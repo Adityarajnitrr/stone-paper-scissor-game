@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jharkhand Grievance Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background-size: cover;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: -1;
+    }
+    header {
+      width: 100%;
+      background-color: white;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 10;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .logo img {
+      width: 50px;
+      height: 50px;
+      margin-right: 10px;
+    }
+    .home-button {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 15px;
+    }
+    .language-select {
+      margin-right: 15px;
+      padding: 6px;
+      border: 1px solid #007bff;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-grow: 1;
+      margin-top: 100px;
+      flex-direction: column;
+    }
+    .box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h2 { margin-bottom: 20px; }
+    .box input, .box textarea, .box button {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .box button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .box button:hover { background-color: #0056b3; }
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .category-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .category-box {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #007bff;
+      display: inline-block;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    .category-box.blue { background-color: #007bff; }
+    label.file-label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    /* CHATBOT */
+    .chatbot {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 300px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      display: none;
+      flex-direction: column;
+      z-index: 20;
+    }
+    .chatbot-header {
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chatbot-body {
+      flex-grow: 1;
+      padding: 10px;
+      overflow-y: auto;
+      max-height: 250px;
+      font-size: 14px;
+    }
+    .chatbot-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+    .chatbot-input input {
+      flex-grow: 1;
+      border: none;
+      padding: 10px;
+    }
+    .chatbot-input button {
+      border: none;
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #007bff;
+      color: white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      z-index: 15;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <!-- Replace src with your own hosted logo file if needed -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Emblem_of_Jharkhand.png" alt="Jharkhand Logo">
+      <span id="portalTitle">Jharkhand Grievance Portal</span>
+    </div>
+    <div>
+      <select class="language-select" id="languageSelector" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+      <span class="home-button" onclick="showLogin()" id="logoutBtn">Logout</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- REGISTRATION -->
+    <div class="box" id="registerBox">
+      <h2 id="registerTitle">Citizen Registration</h2>
+      <form id="registerForm">
+        <input type="text" id="regName" placeholder="Full Name" required>
+        <input type="email" id="regEmail" placeholder="Email Address" required>
+        <input type="text" id="regPhone" placeholder="Phone Number" pattern="\\d{10}" maxlength="10" required>
+        <input type="password" id="regPassword" placeholder="4 Digit Password" pattern="\\d{4}" maxlength="4" required>
+        <button type="submit" id="registerBtn">Register</button>
+      </form>
+      <p id="alreadyText">Already have an account? <span class="home-button" onclick="showLogin()" id="loginLink">Login</span></p>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="box hidden" id="loginBox">
+      <h2 id="loginTitle">Citizen Login</h2>
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email Address" required>
+        <input type="password" id="password" placeholder="4 Digit Password" pattern="\\d{4}" maxlength="4" required>
+        <button type="submit" id="loginBtn">Login</button>
+      </form>
+      <p id="newUserText">New user? <span class="home-button" onclick="showRegister()" id="registerLink">Register</span></p>
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="box hidden" id="categoryBox">
+      <h2 id="categoryTitle">Select Issue Category</h2>
+      <div class="category-list">
+        <div class="category-item" onclick="selectCategory(this, 'Water Issue')"><div class="category-box"></div> 💧 <span id="waterText">Water Issue</span></div>
+        <div class="category-item" onclick="selectCategory(this, 'Electricity Issue')"><div class="category-box"></div> ⚡ <span id="electricityText">Electricity Issue</span></div>
+        <div class="category-item" onclick="selectCategory(this, 'Road Issue')"><div class="category-box"></div> 🛣 <span id="roadText">Road Issue</span></div>
+        <div class="category-item" onclick="selectCategory(this, 'Transportation')"><div class="category-box"></div> 🚍 <span id="transportText">Transportation</span></div>
+        <div class="category-item" onclick="selectCategory(this, 'Sanitation')"><div class="category-box"></div> 🧹 <span id="sanitationText">Sanitation</span></div>
+        <div class="category-item" onclick="selectCategory(this, 'Other Issue')"><div class="category-box"></div> ❓ <span id="otherText">Any Other Issue</span></div>
+      </div>
+      <button onclick="goToForm()" id="categorySubmit">Submit</button>
+    </div>
+
+    <!-- FORM -->
+    <div class="box hidden" id="formBox">
+      <h2 id="formTitle">Submit Your Grievance</h2>
+      <p><strong id="selectedText">Selected Issue:</strong> <span id="selectedIssue"></span></p>
+      <textarea id="grievanceText" placeholder="Describe your problem here..." rows="4"></textarea>
+      <label class="file-label" id="imgLabel">Choose Image(s) from your device:</label>
+      <input type="file" id="imageInput" accept="image/*" multiple>
+      <label class="file-label" id="vidLabel">Choose Video from your device:</label>
+      <input type="file" id="videoInput" accept="video/*">
+      <button type="button" onclick="submitGrievance()" id="grievanceBtn">Send to Government</button>
+    </div>
+  </div>
+
+  <!-- CHATBOT TOGGLE -->
+  <div class="chat-toggle" onclick="toggleChat()">💬</div>
+
+  <!-- CHATBOT -->
+  <div class="chatbot" id="chatbot">
+    <div class="chatbot-header">Assistant <span style="cursor:pointer;" onclick="toggleChat()">✖</span></div>
+    <div class="chatbot-body" id="chatBody"><p><strong>Bot:</strong> Welcome! How can I help you today?</p></div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Type your message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    let chosenCategory = null, selectedBox = null;
+    document.getElementById("registerForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      alert("✅ Registration successful! Please login now.");
+      showLogin();
+    });
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("categoryBox").classList.remove("hidden");
+    });
+    function showRegister(){document.getElementById("loginBox").classList.add("hidden");document.getElementById("registerBox").classList.remove("hidden");}
+    function showLogin(){
+      document.getElementById("registerBox").classList.add("hidden");
+      document.getElementById("formBox").classList.add("hidden");
+      document.getElementById("categoryBox").classList.add("hidden");
+      document.getElementById("loginBox").classList.remove("hidden");
+      chosenCategory=null;if(selectedBox)selectedBox.className="category-box";
+    }
+    function selectCategory(el, cat){
+      document.querySelectorAll(".category-box").forEach(b=>b.className="category-box");
+      selectedBox=el.querySelector(".category-box");selectedBox.classList.add("blue");
+      chosenCategory=cat;
+    }
+    function goToForm(){
+      if(!chosenCategory){alert("Please select an issue category first!");return;}
+      document.getElementById("selectedIssue").innerText=chosenCategory;
+      document.getElementById("categoryBox").classList.add("hidden");
+      document.getElementById("formBox").classList.remove("hidden");
+    }
+    function submitGrievance(){
+      let text=document.getElementById("grievanceText").value.trim();
+      let img=document.getElementById("imageInput");let vid=document.getElementById("videoInput");
+      if(text==="" && img.files.length===0 && vid.files.length===0){alert("Please provide at least one: text, image, or video.");return;}
+      alert("✅ Your grievance has been submitted successfully!");
+      document.getElementById("grievanceText").value="";img.value="";vid.value="";showLogin();
+    }
+    function toggleChat(){let c=document.getElementById("chatbot");c.style.display=c.style.display==="flex"?"none":"flex";}
+    function sendMessage(){
+      let input=document.getElementById("chatInput"),msg=input.value.trim();if(msg==="")return;
+      let chat=document.getElementById("chatBody");chat.innerHTML+=`<p><strong>You:</strong> ${msg}</p>`;
+      let reply="I will forward your query to the support team.";
+      if(msg.toLowerCase().includes("water"))reply="For water issues, please contact Jal Board at 1800-123-456.";
+      if(msg.toLowerCase().includes("road"))reply="Road complaints are registered under PWD. Your issue will be noted.";
+      chat.innerHTML+=`<p><strong>Bot:</strong> ${reply}</p>`;chat.scrollTop=chat.scrollHeight;input.value="";
+    }
+    function changeLanguage(){
+      let lang=document.getElementById("languageSelector").value;
+      const texts={en:{portalTitle:"Jharkhand Grievance Portal",logoutBtn:"Logout",registerTitle:"Citizen Registration",registerBtn:"Register",alreadyText:"Already have an account? ",loginLink:"Login",loginTitle:"Citizen Login",loginBtn:"Login",newUserText:"New user? ",registerLink:"Register",categoryTitle:"Select Issue Category",waterText:"Water Issue",electricityText:"Electricity Issue",roadText:"Road Issue",transportText:"Transportation",sanitationText:"Sanitation",otherText:"Any Other Issue",categorySubmit:"Submit",formTitle:"Submit Your Grievance",selectedText:"Selected Issue:",imgLabel:"Choose Image(s) from your device:",vidLabel:"Choose Video from your device:",grievanceBtn:"Send to Government"},
+      hi:{portalTitle:"झारखंड शिकायत पोर्टल",logoutBtn:"लॉगआउट",registerTitle:"नागरिक पंजीकरण",registerBtn:"पंजीकरण करें",alreadyText:"पहले से खाता है? ",loginLink:"लॉगिन",loginTitle:"नागरिक लॉगिन",loginBtn:"लॉगिन",newUserText:"नया उपयोगकर्ता? ",registerLink:"पंजीकरण करें",categoryTitle:"समस्या श्रेणी चुनें",waterText:"पानी की समस्या",electricityText:"बिजली की समस्या",roadText:"सड़क की समस्या",transportText:"परिवहन",sanitationText:"स्वच्छता",otherText:"अन्य समस्या",categorySubmit:"जमा करें",formTitle:"अपनी शिकायत दर्ज करें",selectedText:"चयनित समस्या:",imgLabel:"अपने डिवाइस से चित्र चुनें:",vidLabel:"अपने डिवाइस से वीडियो चुनें:",grievanceBtn:"सरकार को भेजें"}};
+      let t=texts[lang];
+      for(let k in t){let el=document.getElementById(k);if(el){if(el.tagName==="BUTTON")el.textContent=t[k];else el.textContent=t[k];}}
+    }
+  </script>
+</body>
+</html>

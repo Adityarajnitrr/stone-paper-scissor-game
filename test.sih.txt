@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jharkhand Grievance Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background-image: url('sihlogo.png'); /* Default image */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      transition: background-image 0.5s ease-in-out; /* Smooth change */
+    }
+
+    /* Optional: Keep overlay but less opaque, or comment it out */
+    /*
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.3); 
+      pointer-events: none;
+      z-index: 0;
+    }
+    */
+
+    header, .container, .box, .chatbot {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      width: 100%;
+      background-color: white;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      background-color: #007bff;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    .home-button {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 15px;
+    }
+
+    .language-select {
+      margin-right: 15px;
+      padding: 6px;
+      border: 1px solid #007bff;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-grow: 1;
+      margin-top: 80px;
+      flex-direction: column;
+    }
+
+    .box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .box input,
+    .box textarea,
+    .box button {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .box button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .box button:hover {
+      background-color: #0056b3;
+    }
+
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .category-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .category-box {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #007bff;
+      display: inline-block;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .category-box.blue {
+      background-color: #007bff;
+    }
+
+    label.file-label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .chatbot {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 300px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chatbot-header {
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      font-weight: bold;
+    }
+
+    .chatbot-body {
+      flex-grow: 1;
+      padding: 10px;
+      overflow-y: auto;
+      max-height: 250px;
+      font-size: 14px;
+    }
+
+    .chatbot-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    .chatbot-input input {
+      flex-grow: 1;
+      border: none;
+      padding: 10px;
+      border-bottom-left-radius: 12px;
+    }
+
+    .chatbot-input button {
+      border: none;
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      border-bottom-right-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span>JG</span> Jharkhand Grievance Portal
+    </div>
+    <div>
+      <select class="language-select" id="languageSelector" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="bn">বাংলা</option>
+      </select>
+      <span class="home-button" onclick="showLogin()">Logout</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="box" id="registerBox">
+      <h2>Citizen Registration</h2>
+      <form id="registerForm">
+        <input type="text" id="regName" placeholder="Full Name" required />
+        <input type="email" id="regEmail" placeholder="Email Address" required />
+        <input type="text" id="regPhone" placeholder="Phone Number" pattern="\d{10}" maxlength="10" required />
+        <input type="password" id="regPassword" placeholder="4 Digit Password" pattern="\d{4}" maxlength="4" required />
+        <button type="submit">Register</button>
+      </form>
+      <p>Already have an account? <span class="home-button" onclick="showLogin()">Login</span></p>
+    </div>
+
+    <div class="box hidden" id="loginBox">
+      <h2>Citizen Login</h2>
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email Address" required />
+        <input type="password" id="password" placeholder="4 Digit Password" pattern="\d{4}" maxlength="4" required />
+        <button type="submit">Login</button>
+      </form>
+      <p>New user? <span style="color:#007bff; cursor:pointer; font-weight:bold;" onclick="showRegister()">Register</span></p>
+    </div>
+
+    <div class="box hidden" id="categoryBox">
+      <h2>Select Issue Category</h2>
+      <div class="category-list">
+        <div class="category-item" onclick="selectCategory(this, 'Water Issue')">
+          <div class="category-box"></div> 💧 Water Issue
+        </div>
+        <div class="category-item" onclick="selectCategory(this, 'Electricity Issue')">
+          <div class="category-box"></div> ⚡ Electricity Issue
+        </div>
+        <div class="category-item" onclick="selectCategory(this, 'Road Issue')">
+          <div class="category-box"></div> 🛣 Road Issue
+        </div>
+        <div class="category-item" onclick="selectCategory(this, 'Transportation')">
+          <div class="category-box"></div> 🚍 Transportation
+        </div>
+        <div class="category-item" onclick="selectCategory(this, 'Sanitation')">
+          <div class="category-box"></div> 🧹 Sanitation
+        </div>
+        <

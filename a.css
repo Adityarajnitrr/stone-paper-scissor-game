@@ -1,0 +1,20 @@
+h1
+{
+    color: aqua;
+}
+div{
+    height:200px;
+    width: 500px;
+    background-color:aqua
+}
+.dark
+{
+
+background-color: black;
+color:white;
+}
+.white
+{
+    background-color:rgb(104, 134, 160)
+color: black;
+}
